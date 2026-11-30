@@ -94,7 +94,7 @@
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src test examples scripts",
+    "lint": "eslint src test examples scripts --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
@@ -105,6 +105,7 @@
     "verify:production-crosschain-relay": "bun scripts/verify-production-crosschain-relay.ts",
     "verify:production-maker": "bun scripts/verify-production-maker.ts",
     "prepack": "bun run build",
+    "prepare": "husky",
     "ci": "bun run typecheck && bun run lint && bun run format:check && bun run test && bun run audit && bun run build && bun run pack:check"
   },
   "dependencies": {
@@ -129,6 +130,8 @@
     "eslint": "^10.8.1",
     "eslint-config-prettier": "^10.1.8",
     "hono": "^4.13.13",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "mppx": "^0.8.17",
     "prettier": "^3.9.6",
     "react": "^19.2.8",
@@ -143,5 +146,12 @@
     "postcss": "^8.5.30",
     "brace-expansion": "^5.0.12",
     "esbuild": "^0.28.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mts,cts,js,mjs,cjs}": [
+      "eslint --max-warnings 0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": "prettier --write"
   }
 }
