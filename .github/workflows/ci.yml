@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
 
 jobs:
   ci:
@@ -22,3 +23,26 @@ jobs:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
       - run: bun run ci
+
+  # Single required status for branch protection. Add every new PR job to
+  # `needs`; failed or cancelled dependencies fail, success/skipped pass.
+  required:
+    name: Required
+    if: always()
+    needs: [ci]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Required job results: $RESULTS"
+          for result in $RESULTS; do
+            case "$result" in
+              success | skipped) ;;
+              *)
+                echo "::error::A required job finished with '$result'"
+                exit 1
+                ;;
+            esac
+          done

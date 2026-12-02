@@ -22,4 +22,44 @@ export default tseslint.config(
       'no-console': 'off',
     },
   },
+  // examples/onchain-demo stays ignored for `bun run lint`; the pre-commit hook
+  // lints its staged JS with --no-ignore, so give it its runtime globals.
+  {
+    files: ['examples/onchain-demo/**/*.{js,mjs,cjs}'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
+    files: ['examples/onchain-demo/script/**/*.{js,mjs,cjs}'],
+    languageOptions: {
+      globals: {
+        AbortController: 'readonly',
+        Buffer: 'readonly',
+        URL: 'readonly',
+        clearTimeout: 'readonly',
+        console: 'readonly',
+        fetch: 'readonly',
+        process: 'readonly',
+        setTimeout: 'readonly',
+      },
+    },
+  },
+  {
+    files: ['examples/onchain-demo/src/**/*.{js,mjs,cjs}'],
+    languageOptions: {
+      globals: {
+        AbortController: 'readonly',
+        URL: 'readonly',
+        clearTimeout: 'readonly',
+        console: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+        Option: 'readonly',
+        prompt: 'readonly',
+        setTimeout: 'readonly',
+        window: 'readonly',
+      },
+    },
+  },
 );
