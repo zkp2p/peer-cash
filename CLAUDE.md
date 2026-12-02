@@ -77,15 +77,19 @@ run ci`) on Node 22; a PR is mergeable only when it is green.
 
 ## Gates
 
-- The `Required` CI job aggregates every PR job; it must be green, and a
-  failed or cancelled job blocks merge. Trust CI for repo state.
+- The `Required` CI job aggregates every PR job (`ci` and the
+  `App Clip typecheck` of `demo/appclip-sar-demo` with its own frozen
+  install); it must be green, and a failed or cancelled job blocks merge.
+  Trust CI for repo state.
 - `.husky/pre-commit` runs lint-staged on staged files only: prettier write +
   restage, ESLint with zero warnings, and one incremental `tsc --noEmit` per
   affected TypeScript project. `demo/appclip-sar-demo` has its own
   `lint-staged.config.mjs` and tsconfig; run `bun install --frozen-lockfile`
   there before committing demo changes. Staged `examples/onchain-demo` files
-  are formatted and linted too, despite the root ignores. Never use
-  `--no-verify`.
+  are formatted and linted too, despite the root ignores. After lint-staged,
+  `scripts/typecheck-staged-deletions.sh` typechecks the staged index for
+  each project (root, demo) that loses a TS/JS/JSON path, including a
+  rename's old path. Never use `--no-verify`.
 - Prefer lint/type checks; unit-test real logic, not mock call assertions.
 
 ## Testing
