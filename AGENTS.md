@@ -434,3 +434,14 @@ tokens or app-specific passwords reach the partner. Configure `venmoGmail: { app
 for branding and desktop dimensions; omission keeps Peer defaults.
 See the README for error codes, native callbacks, package-free URLs, and
 customization, plus `examples/venmo-link.ts`.
+
+## Gates (when contributing to this repo)
+
+- The `Required` CI check must be green to merge; a failed or cancelled CI
+  job blocks the merge. Trust CI, not a local checkout, for repo state.
+- The pre-commit hook (installed by `bun install`) formats and lints staged
+  files with zero warnings, then runs an incremental `tsc --noEmit` when
+  TypeScript is staged, or typechecks the staged snapshot when a module is
+  deleted or renamed. Do not bypass it with `--no-verify`.
+- Prefer lint and type checks; add unit tests for real logic, not assertions
+  that a mock was called or returned its canned value.

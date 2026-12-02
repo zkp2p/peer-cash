@@ -1,1 +1,2 @@
-bunx lint-staged
+bunx lint-staged --concurrent false
+sh scripts/typecheck-staged-deletions.sh
