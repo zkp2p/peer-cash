@@ -445,3 +445,21 @@ customization, plus `examples/venmo-link.ts`.
   deleted or renamed. Do not bypass it with `--no-verify`.
 - Prefer lint and type checks; add unit tests for real logic, not assertions
   that a mock was called or returned its canned value.
+
+## Payment lifecycle
+
+Code under these paths decides what can happen to a payment:
+
+- `src/engine/**`
+- `src/client/**`
+- `src/react/**`
+- `src/codecs/**`
+
+Its lifecycle is specified in Peer's payment lifecycle spec, which the team maintains,
+and the `payment-lifecycle` check compares every pull request with that spec. Before changing a
+status, a guard, who may act, where funds move, an emitted event or webhook, or a timeout there,
+read the entity's machine in the spec and change the spec in the same piece of work. Then put
+`Payment-Spec: <reference to the spec change>` in the pull request description, or
+`Payment-Spec: no-change (<reason>)` when the lifecycle is the same. A changed status enum,
+contract event or function, or webhook event also needs `.github/payment-lifecycle/manifest.json`
+refreshed in the same pull request.

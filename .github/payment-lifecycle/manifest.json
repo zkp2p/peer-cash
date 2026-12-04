@@ -1,0 +1,1595 @@
+{
+  "repo": "zkp2p/peer-cash",
+  "commit": "6970589e2009a364a835ab53e09ab685eed1d0f9",
+  "surface": [
+    {
+      "kind": "literals",
+      "path": "src/engine/types.ts",
+      "symbol": "CashOrderState",
+      "name": "CashOrderState",
+      "values": [
+        "awaiting-buyer",
+        "matched",
+        "delivering",
+        "delivered",
+        "returned"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/codecs/schemas.ts",
+      "symbol": "cashOrderStateSchema",
+      "name": "OrderCodec",
+      "values": [
+        "awaiting-buyer",
+        "matched",
+        "delivering",
+        "delivered",
+        "returned"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/engine/types.ts",
+      "symbol": "CashNextAction",
+      "name": "CashNextAction",
+      "values": [
+        "wait",
+        "withdraw"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/client/createCashClient.ts",
+      "symbol": "CashPreparedStepKind",
+      "name": "PreparedStep",
+      "values": [
+        "approve",
+        "createDeposit",
+        "pruneExpiredIntents",
+        "withdrawDeposit",
+        "removeFunds",
+        "addFunds"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/engine/constants.ts",
+      "symbol": "CASH_ORDER_STATUSES",
+      "name": "IntentFilter",
+      "values": [
+        "SIGNALED",
+        "FULFILLED",
+        "PRUNED",
+        "MANUALLY_RELEASED"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/react/useCashout.ts",
+      "symbol": "PendingMutation",
+      "name": "PendingMutation",
+      "values": [
+        "cashout",
+        "withdraw",
+        "topUp"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/client/sarConnect.ts",
+      "symbol": "SarConnectStatus",
+      "name": "SarConnectStatus",
+      "values": [
+        "pending",
+        "connecting",
+        "connected",
+        "cancelled",
+        "expired"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/client/nearIntents.ts",
+      "symbol": "NEAR_INTENTS_STATUSES",
+      "name": "NearStatus",
+      "values": [
+        "PENDING_DEPOSIT",
+        "KNOWN_DEPOSIT_TX",
+        "PROCESSING",
+        "SUCCESS",
+        "INCOMPLETE_DEPOSIT",
+        "REFUNDED",
+        "FAILED"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/codecs/schemas.ts",
+      "symbol": "nearIntentsStatusCodeSchema",
+      "name": "NearCodec",
+      "values": [
+        "PENDING_DEPOSIT",
+        "KNOWN_DEPOSIT_TX",
+        "PROCESSING",
+        "SUCCESS",
+        "INCOMPLETE_DEPOSIT",
+        "REFUNDED",
+        "FAILED"
+      ]
+    },
+    {
+      "kind": "literals",
+      "path": "src/client/relay.ts",
+      "anchor": "status: 'refund' | 'waiting' | 'depositing' | 'failure' | 'pending' | 'submitted' | 'success';",
+      "name": "RelayStatus",
+      "values": [
+        "refund",
+        "waiting",
+        "depositing",
+        "failure",
+        "pending",
+        "submitted",
+        "success"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "path": "src/client/capabilities.ts",
+      "symbol": "buildCapabilities",
+      "line": 101,
+      "end_line": 144,
+      "sha256": "35cecba33653b7d30fe0d71409134b95361a60a598b63aa67b7902076774133e"
+    },
+    {
+      "path": "src/client/classify.ts",
+      "symbol": "isCashPayoutSet",
+      "line": 4,
+      "end_line": 25,
+      "sha256": "9cd9d010964dee91919fb8119703792fce1ef23814a58816c1d73d9f71f01d67"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "orderFingerprint",
+      "line": 557,
+      "end_line": 566,
+      "sha256": "624e7565731061dc5bd51322793817d7a0356018392418c0a984f740a785d038"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "submitAndConfirm",
+      "line": 574,
+      "end_line": 598,
+      "sha256": "32351fe2d7b36cdfaa6061a7ee9f6b24dd4f241309891f85d6f7ee7feab5ac10"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "depositOrderOptions",
+      "line": 626,
+      "end_line": 642,
+      "sha256": "dc0bc4349d26be754d4eabd1030f5386d8dee687f1ccced4f3c60dd294daa56b"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.validatePayout",
+      "line": 737,
+      "end_line": 787,
+      "sha256": "bc2649e2320fdaddfbdb5d8b319d02cbdcb4a620f61385681800822f75e6ff0f"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.validateDepositInput",
+      "line": 789,
+      "end_line": 806,
+      "sha256": "2d2973e6e8ac6f6e56f2a696562ec4a3736efb1fe63167e68f2ffb411d8860ff"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.fetchOrder",
+      "line": 837,
+      "end_line": 888,
+      "sha256": "9da636179b408c2005fbc1b465f64a5240a52b4813422d6e3136b2df01ceb55a"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.withdrawContext",
+      "line": 912,
+      "end_line": 932,
+      "sha256": "4d78da877e0de99f6bd08587ca5a36c7092665a5d41dcf5ba6a69c2f26aceff2"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "const expiredIntent = signaled.length > 0 && !liveIntent;",
+      "line": 922,
+      "end_line": 922,
+      "sha256": "e8a4c49df5c5a36329522f58cfd6382ee73b884024e3178d3550805afa46f3b3"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "if (liveIntent || (order.pendingAmount > 0n && signaled.length === 0)) {",
+      "line": 924,
+      "end_line": 926,
+      "sha256": "8aee51c3074ad124439ca9fab804e0ab5d58a7c9c832df4ccfbc6290f22069c7"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "if (availableAmount(order) <= 0n && order.pendingAmount === 0n) {",
+      "line": 927,
+      "end_line": 929,
+      "sha256": "9e2541edd99e2df9e7c8087205b35e7b1d863104eccf7a9bf4a4c552604dd2c4"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.partialWithdrawContext",
+      "line": 938,
+      "end_line": 949,
+      "sha256": "6bcf659812a34499d52da726772f106c1843618569d774c70c586cd60017a677"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "if (amount <= 0n) throw errors.amountBelowMinimum(amount, 1n);",
+      "line": 942,
+      "end_line": 942,
+      "sha256": "f11ef694dc0c7c0938f3685ec9f08cce4d889a0c59d73173508e9714b8836338"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "if (amount > available) {",
+      "line": 945,
+      "end_line": 947,
+      "sha256": "031f2b799302c3d38ae3becd0e66ac93a908767e8b6b8dbe159637e1f6c25b24"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "if (!order.isInFlight) throw errors.orderNotActive(depositId);",
+      "line": 958,
+      "end_line": 958,
+      "sha256": "00e8c6a5ccb01036dbd606724bebbdc593b6fd96a53d9eb8f670c28f2abcb0c9"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.settleAllowance",
+      "line": 1003,
+      "end_line": 1049,
+      "sha256": "8963ee540d932a0e6983d55af6a801aea9629e540019800e6450059d9a883e44"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.waitForBaseSignerAfterRelay",
+      "line": 1051,
+      "end_line": 1160,
+      "sha256": "ab45a9cc420505a300fef57770d831a17e3ecd5707b195f07628e9003c253ab7"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.isMailboxConnected",
+      "line": 1162,
+      "end_line": 1174,
+      "sha256": "a351b2ff468b57d8bee3ead60bf83452c458993bd49efe1c11c76376236936a3"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.prepareVenmoGmailConnect",
+      "line": 1191,
+      "end_line": 1207,
+      "sha256": "6da09e3893a897633f4c401721fef415e7a2c0d965bcb26d7e4ed037e7dff695"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.prepareXMoneyConnect",
+      "line": 1221,
+      "end_line": 1240,
+      "sha256": "6617d98e806d4b760a5841023dcbea5b6207cbb7ce4e69595bf5db01976d06b7"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.cashout",
+      "line": 1324,
+      "end_line": 1524,
+      "sha256": "9c41d47feb30bfd5b14113319a3913ed583ae05d7a53984d13d03440ce023fd2"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.prepare",
+      "line": 1526,
+      "end_line": 1566,
+      "sha256": "ba78a1baf4695bcf5e23f4de1a2755d8802f65fa0062daf69ed09f9afc8691cb"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.finalizePreparedCashout",
+      "line": 1568,
+      "end_line": 1595,
+      "sha256": "0402e7bd78433c5560025ed09640c4afb7a911debaefe5e7f9527010d6f60162"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.orders",
+      "line": 1611,
+      "end_line": 1671,
+      "sha256": "4e2be9d1dcfe7baf764cda811707ad1fc3ff59dd5d693437bc7da876d5f4fa4a"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.watch",
+      "line": 1673,
+      "end_line": 1706,
+      "sha256": "b30b7e11f045e4f3c3165a828651548a77084fa98d678f826c8c2103f129fbe6"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.withdraw",
+      "line": 1708,
+      "end_line": 1755,
+      "sha256": "32e8e8041d1810e1083e5b062f901010f40ad61de1104e0839a1156c733afab4"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "const tx = await readClient.removeFunds.prepare({",
+      "line": 1766,
+      "end_line": 1771,
+      "sha256": "b86eb5e7d409955f5d0587854256d1eb67eb76dde17d88420bb55afac918d61c"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "await readClient.pruneExpiredIntents.prepare({",
+      "line": 1789,
+      "end_line": 1794,
+      "sha256": "00fecbbd9f0eceac60a3539ddfd5a084b19ef92e731d23a662c0df9c4c7bc273"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "await readClient.withdrawDeposit.prepare({",
+      "line": 1801,
+      "end_line": 1806,
+      "sha256": "de4ceea247e3a228f1dab2addea96d4b85a166df46d10f4ceb31687073fa93a0"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "symbol": "createCashClient.topUp",
+      "line": 1814,
+      "end_line": 1836,
+      "sha256": "ce957efbb65bf4d3ee075e8af6abd019d92545c8d5c13e14e9645d13f0569112"
+    },
+    {
+      "path": "src/client/createCashClient.ts",
+      "anchor": "const prepared = await readClient.addFunds.prepare({",
+      "line": 1844,
+      "end_line": 1849,
+      "sha256": "7106642a6ce5bb80d72fa3fe6423bab6eda267a72ed201d16ab5e3f98db29edb"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "requestSpec",
+      "line": 178,
+      "end_line": 233,
+      "sha256": "b8f12356165e90966535e5f6e0a159a8401e369ee81754a91a05b99b7fb3e97a"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "buildQuoteRequest",
+      "line": 239,
+      "end_line": 269,
+      "sha256": "66b82ada92d078542b5dfba743d05bedf86b87275072d2651f1243f0d7d1e9b6"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "normalizeQuote",
+      "line": 283,
+      "end_line": 319,
+      "sha256": "8bb1531a24fec6f9356737a239efe5cdbf19f97b7bbf9e0db8938803479f2fde"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "normalizeStatus",
+      "line": 334,
+      "end_line": 393,
+      "sha256": "ce3670ab3617c3c97d854c524e727dd423ab0c53812176ae937379a46c2d0793"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "createNearIntentsClient",
+      "line": 395,
+      "end_line": 520,
+      "sha256": "9ab1e00c83925edea69b634fb078493b5ae40623fc9d2d54859d0c1e3186adad"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "createNearIntentsClient.quoteToBaseUsdc",
+      "line": 479,
+      "end_line": 488,
+      "sha256": "9a874d272f5f6a35d0f3bbd4e3a32d13a875915b3c339cb88b6b9d7911802c9f"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "createNearIntentsClient.submitDeposit",
+      "line": 490,
+      "end_line": 501,
+      "sha256": "b060abfad92e7680b776df6f7cbf23dfd5ee0c653be5529ef0460699dbc3494e"
+    },
+    {
+      "path": "src/client/nearIntents.ts",
+      "symbol": "createNearIntentsClient.status",
+      "line": 503,
+      "end_line": 518,
+      "sha256": "0cd0782488c563e83b1ff106112b67e265c8cd330bb09ff5f910ea9f6e474278"
+    },
+    {
+      "path": "src/client/relay.ts",
+      "symbol": "assertRelayExecutionIdentity",
+      "line": 299,
+      "end_line": 320,
+      "sha256": "49e5a2152e8d002044024e148eb1db0489b400ba2ec60f8c2b67f1bc0b508466"
+    },
+    {
+      "path": "src/client/relay.ts",
+      "symbol": "assertRelayNonceManagement",
+      "line": 330,
+      "end_line": 337,
+      "sha256": "7585aab24288219f91dfb63799341eff4b2d0d88033a91430d63868625a252b3"
+    },
+    {
+      "path": "src/client/relay.ts",
+      "symbol": "relayQuoteFromExecute",
+      "line": 465,
+      "end_line": 526,
+      "sha256": "3fb188a2bf56209a2b4cfff34eef23163482c1a7ad166feeb4870517580373b7"
+    },
+    {
+      "path": "src/client/relay.ts",
+      "symbol": "quoteRelayToBaseUsdc",
+      "line": 549,
+      "end_line": 574,
+      "sha256": "89daf63e8ab0b2c2a7a9f48b27bef7d7a08bf4f89b5c7d4a93bf592de6896458"
+    },
+    {
+      "path": "src/client/relay.ts",
+      "symbol": "executeRelayQuote",
+      "line": 576,
+      "end_line": 642,
+      "sha256": "d3d98b26740615ce79f895cfffc02d5e51b623e9e2a218b2a6f258a7d510f13e"
+    },
+    {
+      "path": "src/client/relay.ts",
+      "symbol": "readRelayStatus",
+      "line": 644,
+      "end_line": 689,
+      "sha256": "d9928c536f4a42339c5f4d4f210548712a90534b9cdc70d271e2ee6481cfaf6a"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "normalizeSarConnectAccount",
+      "line": 203,
+      "end_line": 215,
+      "sha256": "573ee9841dbaf408c105d44198cf576de11f0e0a3226903a5b1024963d1460a6"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "canonicalReturnUrl",
+      "line": 218,
+      "end_line": 243,
+      "sha256": "8438d39bf2250e1f6b58e131714e4b88f83224591f3978d75e6d7c27ad43675e"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "appUrlFrom",
+      "line": 273,
+      "end_line": 293,
+      "sha256": "173b95752ec7551ce431e409f2cd21c6649327276ece8c13e025645b0fbbc2f3"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "errorFor",
+      "line": 295,
+      "end_line": 344,
+      "sha256": "4aa47580ca7153ee65e0d5f86b40f49534c7fedcdbb1abb07071050b0a659854"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.matchContext",
+      "line": 413,
+      "end_line": 443,
+      "sha256": "22fd414dbed1bc7126a076496fea4c5a99214cb314c3fff07d1c94dc71c98965"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.resultOf",
+      "line": 445,
+      "end_line": 452,
+      "sha256": "eec65c0e9d4042fe61e32d314e6cc50583acad3b5237857cc8a113fc461ec3f1"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.isConnected",
+      "line": 454,
+      "end_line": 471,
+      "sha256": "ca384920deba623e9d733f5798aaeb8329e4e1dc7f2a23550cd869b461d9ddba"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.status",
+      "line": 473,
+      "end_line": 490,
+      "sha256": "34b4c08c95bb1a37375a0eb0e61ad58a7ce55aad935fd5d2a6f8afdd636e1f29"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.prepare",
+      "line": 493,
+      "end_line": 580,
+      "sha256": "5cfab27f466873da7f3703cb77d9fc30daa6abb7e540164de95ee6e55db37307"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.wait",
+      "line": 584,
+      "end_line": 627,
+      "sha256": "cf683b0165e459e66138063e88556f100cec18968768bfadf7772d2f9e2c0620"
+    },
+    {
+      "path": "src/client/sarConnect.ts",
+      "symbol": "createSarConnectClient.cancel",
+      "line": 629,
+      "end_line": 643,
+      "sha256": "fde75d67d5e46b74d2744e1a82557c457daae3adbdf28b0c79a968eceaacd125"
+    },
+    {
+      "path": "src/codecs/json.ts",
+      "symbol": "orderFromJson",
+      "line": 175,
+      "end_line": 186,
+      "sha256": "235b827a0ab44662ddc60b3320738ae1ea603af69bbbce3ec90d8acbfdc4971d"
+    },
+    {
+      "path": "src/codecs/schemas.ts",
+      "symbol": "cashOrderJsonSchema",
+      "line": 327,
+      "end_line": 345,
+      "sha256": "db4a349ccad1ff9bb5d72e0a80d63b365e41cf13f775d55b73d6732ef1b2e962"
+    },
+    {
+      "path": "src/engine/amounts.ts",
+      "symbol": "fiatFromUsdc",
+      "line": 42,
+      "end_line": 47,
+      "sha256": "1a58af66ca3de802f1ae100cfe244ac7d913f2124ec41060e2e56390b11262f0"
+    },
+    {
+      "path": "src/engine/marketRate.ts",
+      "symbol": "buildMarketRateCurrencyOverride",
+      "line": 43,
+      "end_line": 61,
+      "sha256": "cd955c8cd23b5204fecc9f7eae50361bb4fe868690e726b92edd6fd2f92b4284"
+    },
+    {
+      "path": "src/engine/marketRate.ts",
+      "symbol": "buildIntentAmountRange",
+      "line": 71,
+      "end_line": 75,
+      "sha256": "e5b3d38bbd5ac505cc3e6bfb2e57eb081fd0930940df8bb1082686daa42a913b"
+    },
+    {
+      "path": "src/engine/marketRate.ts",
+      "symbol": "prepareCashDepositParams",
+      "line": 84,
+      "end_line": 168,
+      "sha256": "2ab996bccff15956dc19cb42907a2890c8d21b314fcdc2701d2f38af9ebf79d8"
+    },
+    {
+      "path": "src/engine/orderState.ts",
+      "symbol": "toFill",
+      "line": 51,
+      "end_line": 100,
+      "sha256": "c3d5e75d674c7a77b7ca5facda561d0451ebc643c581c9235ec3225c625323f0"
+    },
+    {
+      "path": "src/engine/orderState.ts",
+      "symbol": "isFillLive",
+      "line": 107,
+      "end_line": 111,
+      "sha256": "a74d63ad8bb2db620e746ad93122650aa1832389341ea3d5d18eab92ff005e9d"
+    },
+    {
+      "path": "src/engine/orderState.ts",
+      "symbol": "explainOrder",
+      "line": 158,
+      "end_line": 177,
+      "sha256": "d92fbdceedc07303050c8e84628e3403c3a9e41332127a79e1a840ba4e5c517d"
+    },
+    {
+      "path": "src/engine/orderState.ts",
+      "symbol": "withExplain",
+      "line": 180,
+      "end_line": 182,
+      "sha256": "d2a169f5a57cf6547b5dcfa881d3b8de0ea928d9903841d41c1baa2aa334e01b"
+    },
+    {
+      "path": "src/engine/orderState.ts",
+      "symbol": "deriveNextActions",
+      "line": 195,
+      "end_line": 200,
+      "sha256": "096731190f8c091fddbb8e2d6c38a36dfbd32574f54452e1a73e9c27a44c8062"
+    },
+    {
+      "path": "src/engine/orderState.ts",
+      "symbol": "deriveCashOrder",
+      "line": 206,
+      "end_line": 296,
+      "sha256": "afa44957e8eebb005b850261f787a477f1c36dad1f98a78c1f45b3acee4fc632"
+    },
+    {
+      "path": "src/engine/paymentMethodCatalog.ts",
+      "symbol": "getCashPaymentMethodsCatalog",
+      "line": 6,
+      "end_line": 8,
+      "sha256": "0f47f80e4ef4c19e479546fc2e2bb12621130a0605144ee887e0fed7de9c9d25"
+    },
+    {
+      "path": "src/engine/payouts.ts",
+      "symbol": "toPricing",
+      "line": 36,
+      "end_line": 60,
+      "sha256": "9924952fd4f6d05555fb0643f241db5849e73f7740f9b6787fd6e7dd16585d98"
+    },
+    {
+      "path": "src/engine/payouts.ts",
+      "symbol": "derivePayouts",
+      "line": 69,
+      "end_line": 116,
+      "sha256": "4e798852b866f69a945e161513d141c83ececafc498c65a35ca01f969bc5d783"
+    },
+    {
+      "path": "src/engine/resolveDeposit.ts",
+      "symbol": "resolveCashDepositId",
+      "line": 20,
+      "end_line": 73,
+      "sha256": "da71be106b5ca55ba3adde254de46f5c3b2bcacd7356ab7ab1eaf783f7be357a"
+    },
+    {
+      "path": "src/react/useOrder.ts",
+      "symbol": "useOrder",
+      "line": 32,
+      "end_line": 117,
+      "sha256": "250d5abf5236998e1f52fa75c13de96e9588114f9eb9f5cbb2ebfba4c47def10"
+    },
+    {
+      "path": "src/react/useOrders.ts",
+      "symbol": "useOrders",
+      "line": 31,
+      "end_line": 119,
+      "sha256": "3f8570d25ef1ae82b6d48a5b0a42d76a48ffc1b738cb83e5657a6421ef9bc541"
+    },
+    {
+      "path": "test/classify.test.ts",
+      "anchor": "it('rejects UPI with the wrong currency or missing historical fixed-rate evidence', () => {",
+      "line": 44,
+      "end_line": 54,
+      "sha256": "749965c4aafc47e32784f8a0c0c68168876aebdf9f4b8a57b18cecea01064246"
+    },
+    {
+      "path": "test/classify.test.ts",
+      "anchor": "it('does not let attribution admit another fixed corridor', () => {",
+      "line": 56,
+      "end_line": 58,
+      "sha256": "f48b535fbafaf48bacf1f7de441e36448e47693d5a6d027d84d98d7c8f70c691"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does not classify an RPC transaction rejection as a user cancellation', () => {",
+      "line": 182,
+      "end_line": 195,
+      "sha256": "ed39b14f44d99ee2141c490679cdd71bc2c3ebe4d89565de686d1d2135449db9"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a bare on-chain id before querying the composite-id index', async () => {",
+      "line": 299,
+      "end_line": 302,
+      "sha256": "0f20349d8fab467b6182a244c3a3068b64fd2520e40d4f747762f65f792c65b9"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('canonicalizes a valid composite id before querying the indexer', async () => {",
+      "line": 304,
+      "end_line": 318,
+      "sha256": "67496d040236628198f8a4fbb33940c2d6af826f8fbceb430a9d8d7282a24bca"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('still refuses a multi-platform deposit when any leg is not market-rate', async () => {",
+      "line": 387,
+      "end_line": 421,
+      "sha256": "ab66f6ccb985f20450d9c8f9dd713b9fd11ccfa36be9050a53d4e52091c51120"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('refuses an indexed deposit containing a method outside the active catalog', async () => {",
+      "line": 423,
+      "end_line": 447,
+      "sha256": "46981e9dc48a2d06bc7d3b842ff8becf51727ec4196bc036e893073a8f174de3"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('throws retryable ORDER_NOT_FOUND when nothing is indexed', async () => {",
+      "line": 458,
+      "end_line": 465,
+      "sha256": "4f14fdae3b6d72acb54237ffca23019d2c3f8c9a189db3cd6f28b16d1b941d17"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('wraps indexer transport failures instead of leaking raw errors', async () => {",
+      "line": 467,
+      "end_line": 476,
+      "sha256": "18f7991204136a8a8653a40d2b422f271be0212dc34b45d8303493ebfb51ad8d"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('excludes deposits that do not satisfy Peer Cash market-rate invariants', async () => {",
+      "line": 480,
+      "end_line": 499,
+      "sha256": "6c7410adab98d7afc31c63095dbe6eaa1768f21c47dff1a329ab293da195d296"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('excludes deposits containing a method outside the active catalog', async () => {",
+      "line": 501,
+      "end_line": 525,
+      "sha256": "13f66185679c3b91557eee62545cdc76fe823073f35f296dc6e7c64bd37bc684"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('includes a cash-out at the exact minimum amount', async () => {",
+      "line": 527,
+      "end_line": 535,
+      "sha256": "7e521aa69b6dd6866801887e1c1b05075acf8349665a84d69e3ba9aa082fbe0b"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('filters dust and sorts most-recent-first', async () => {",
+      "line": 537,
+      "end_line": 545,
+      "sha256": "64dc5a107a4e4ee96a7a884ddcdb71b819620f0cd8fd2a989088368cca84f884"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('wraps list-query transport failures instead of leaking raw errors', async () => {",
+      "line": 562,
+      "end_line": 571,
+      "sha256": "82ffdb0ef51cdcd142998692689667b47b6bc31349f129176740791dc6ec67cf"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a duplicate platform across payout legs before wallet access', async () => {",
+      "line": 747,
+      "end_line": 762,
+      "sha256": "8a0436fbf4822bb8c823b6d96a4cc18a3128782009d83aebf3551ce51ee9a285"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects an empty payout leg array before wallet access', async () => {",
+      "line": 764,
+      "end_line": 770,
+      "sha256": "ee7642813f0440fcc2773c456c5864018caca8152166139546f585002d2861e2"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects duplicate payout currencies before registration', async () => {",
+      "line": 772,
+      "end_line": 788,
+      "sha256": "a530c87443301271dc8adbfeff22b450349be0289b66cf5538eeb76d8b584bbc"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects ambiguous singular and multi-currency payout input before wallet access', async () => {",
+      "line": 790,
+      "end_line": 807,
+      "sha256": "be7309bf2bb592d4aaaf85b80ad8a5b49436f9dce681eb7ec9152c82d8439f59"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does not invite duplicate Base cashouts when submission returns no hash', async () => {",
+      "line": 955,
+      "end_line": 978,
+      "sha256": "29742fa9c7210dd9af411f7b137312d33ae4e3c4a2a9b9b52042e400bd599523"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('waits for the signer provider to observe a same-chain Relay nonce before depositing', async () => {",
+      "line": 1180,
+      "end_line": 1296,
+      "sha256": "2f12514851c8e4ddccd57187a3d1cbd77d7462630400b032c7a190cab57b6231"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does not treat a same-chain Relay batch identifier as a transaction hash', async () => {",
+      "line": 1298,
+      "end_line": 1451,
+      "sha256": "c7417a4d567c2e63558ac2049916d8c713a23fdbe86a4f679f6f6e6d324fe343"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it.each([\n    {\n      name: 'treats a provider timeout as an indeterminate Base submission',",
+      "line": 1453,
+      "end_line": 1542,
+      "sha256": "a0dde7001813cf874c839ed75a2524afa4249ddfb50d7e6ece78baa4eb5b7301"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('preserves both Relay and Base hashes when deposit receipt status is unknown', async () => {",
+      "line": 1544,
+      "end_line": 1618,
+      "sha256": "781973a7235ed2a9b81b1af568f33eb6d07a0276c3620ec9145c1cacd667da45"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('requires a source-chain signer for non-Base Relay source cashout', async () => {",
+      "line": 1620,
+      "end_line": 1639,
+      "sha256": "91aa8d07234a4ce417ec727fb22ba6c7dbbd03f8815f11999816c831b1744ac3"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('registers the payee before executing a Relay source route', async () => {",
+      "line": 1641,
+      "end_line": 1689,
+      "sha256": "4c732bf7e1c0553cc88b615ab10f5b7deddd7530ff4fb55da31549a44c2c5560"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does not execute a Relay source route when Base approval fails first', async () => {",
+      "line": 1691,
+      "end_line": 1747,
+      "sha256": "f7da97abc6bc24ce82e15fadcfeee154400651ce51d6fb1cd13ef72d35636784"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a Relay source recipient that differs from the depositor', async () => {",
+      "line": 1749,
+      "end_line": 1782,
+      "sha256": "a90ec7ed3c278f9c7b3905a5571ca6d83befcce0740b6c0481d4fca004a35fb9"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('validates the payout before executing a Relay source route', async () => {",
+      "line": 1784,
+      "end_line": 1813,
+      "sha256": "c09772800cf709c89a0f99210a4cf463609bf0b48680bafb62893ebc89acce48"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects dust Relay output before executing the source route', async () => {",
+      "line": 1815,
+      "end_line": 1862,
+      "sha256": "839a9a77410fdd3b2d8ddb2c09622d73961890c4e8296b0037a31075cede227b"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a Base mutation signer that is connected to another chain', async () => {",
+      "line": 1876,
+      "end_line": 1896,
+      "sha256": "82aeaffd13e7ae653c422100bb9879f18f4d9d3a75ffc045360d9c8defb80eb3"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('checks the live chain id for a chainless Base wallet before any side effect', async () => {",
+      "line": 1898,
+      "end_line": 1916,
+      "sha256": "0a2a0b35b30505d477970889c868494cce41a44e7670e131ec8ef79c35c34c4a"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('returns a typed error when a chainless wallet cannot report its chain', async () => {",
+      "line": 1918,
+      "end_line": 1937,
+      "sha256": "866be4a99c53569eaaab4ce6f3191ea694005dcd2688bd8e7d5955a11b625c4c"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a Relay source signer connected to a different source chain', async () => {",
+      "line": 1939,
+      "end_line": 1961,
+      "sha256": "1afbcd3536da7458f06f4aa439683d27e3cdf4d130f75f70d73aea755d9d22ed"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects unsupported platform before any network call', async () => {",
+      "line": 1963,
+      "end_line": 1974,
+      "sha256": "72bd9f4e8c440a1efb6dc77a6e19832d4ce4036f8addaae343489479db2de4ec"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects unsupported currency before any network call', async () => {",
+      "line": 1976,
+      "end_line": 1986,
+      "sha256": "4a8225f1bf6fde30abf78e831fdd55b67c6fadfd90de2f972c3a54a97fedd0a1"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a catalog currency without an oracle config before any side effect', async () => {",
+      "line": 1988,
+      "end_line": 2007,
+      "sha256": "226011f1c006e867ba26106725ae8863c22e9e4e474b4399d28f8ac10e9fbca5"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects an oracle-supported currency that the payout platform cannot receive', async () => {",
+      "line": 2009,
+      "end_line": 2020,
+      "sha256": "8abf82a3565bda9186d00f2e0651f1ed780e5fed79bc964c5ed308ff1569202a"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects an invalid intent amount range before registering the payee', async () => {",
+      "line": 2022,
+      "end_line": 2034,
+      "sha256": "c446658681ebde7a137b08a6471bc44fd75c12dfa4e72199d4414a17587603e6"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('maps curator failures to PAYEE_REGISTRATION_FAILED', async () => {",
+      "line": 2036,
+      "end_line": 2047,
+      "sha256": "bd3d5f47e5ce153708bdf817cfe74ee4b611d4cb301153668e70f383f4e9338e"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects non-USD X Money payouts before registration or transaction preparation', async () => {",
+      "line": 2068,
+      "end_line": 2077,
+      "sha256": "98a0e6f41d36942c5088e38915055f71ec46088fa6fde5f5e07c7d021e631273"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects Relay source routing because prepare cannot execute the bridge pre-step', async () => {",
+      "line": 2213,
+      "end_line": 2222,
+      "sha256": "03712643a3bc78d2c40201f958d6aedf219b7c8bd4353734311c84f8f0636bef"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects an ambiguous receipt with multiple matching deposits', () => {",
+      "line": 2251,
+      "end_line": 2262,
+      "sha256": "8d61bedc88d65d1f1e7019511f65f82e5b82b5ca0db551b61c0d031999b5674d"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a deposit event emitted by an unexpected escrow', () => {",
+      "line": 2264,
+      "end_line": 2275,
+      "sha256": "9f9b80312e299c71c9d5f761fe3a4bcda35b1535fdfd3300cb718bee431a6cb0"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('maps a reverted receipt to TRANSACTION_FAILED', () => {",
+      "line": 2277,
+      "end_line": 2287,
+      "sha256": "04361c7ef7e4b376e547cda7d57709243696a507e952bb4c1caff6d2b8628325"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('preserves recovery when the DepositReceived event cannot be resolved', () => {",
+      "line": 2289,
+      "end_line": 2309,
+      "sha256": "e5da06f4e948741b1d0e3642c8ced4f1e38fade8beef29f8765309a44e65b8a7"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects a malformed deposit id before any indexer or chain call', async () => {",
+      "line": 2313,
+      "end_line": 2320,
+      "sha256": "4dd71bf432fde8eddcfc18a3de7a9479dd80453e63a3a08c33372b520e1d048a"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('blocks conservatively when the indexer reports locked funds without intent detail', async () => {",
+      "line": 2322,
+      "end_line": 2336,
+      "sha256": "40ae73e3caaf034fb561875bd2412db2b41bd8bdc67164b80f52e02d185380dc"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('blocks while a live buyer intent locks funds', async () => {",
+      "line": 2338,
+      "end_line": 2359,
+      "sha256": "b9a45ff79eb88d6142f6230a135c1f4da50b82d621817048afe3afd7da486d6d"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('prunes expired intents first, then withdraws', async () => {",
+      "line": 2375,
+      "end_line": 2401,
+      "sha256": "db0128f4665ca59ab36a6077b5739ea22cdf655ae8bd41c4695aacc390ad6f2e"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects terminal orders with NOTHING_TO_WITHDRAW', async () => {",
+      "line": 2403,
+      "end_line": 2410,
+      "sha256": "4cf3a1dd1b3b7d57e52762f98a858440db81856be7438556e7ac9e1890c3e764"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('yields on change, tolerates early indexer lag, ends at terminal state', async () => {",
+      "line": 2420,
+      "end_line": 2446,
+      "sha256": "c51ef45236061f184e9988d986bad72328f70aec9400bc5aa99ddef5cd6541f1"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('throws WATCH_TIMEOUT when the order never terminates', async () => {",
+      "line": 2448,
+      "end_line": 2459,
+      "sha256": "e75120f425f5a97d67ab13f6ee9db2d4ccccc0aa6e94c55d9e290df37dc1532e"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('stops cleanly on abort', async () => {",
+      "line": 2461,
+      "end_line": 2473,
+      "sha256": "e309f8417faf5b82b0e4868124eab45ddde2886f9445c179da6281e98e0306f2"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('settles allowance against the order escrow, then adds funds', async () => {",
+      "line": 2801,
+      "end_line": 2820,
+      "sha256": "e435d53acc51c967f16522eb7898116e3d4fd61925e4ed1507074598f5c8cc9b"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects terminal orders with ORDER_NOT_ACTIVE', async () => {",
+      "line": 2822,
+      "end_line": 2831,
+      "sha256": "93d910ecbe5fb6fd63f88c6da769d327627b531dca072c7cd9ed19b157aa1192"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects dust amounts before any network call', async () => {",
+      "line": 2833,
+      "end_line": 2838,
+      "sha256": "d2c43d3af273c55bfc897996eefbe8db01c829c49b6b5976bbefd5bff1faa9f6"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('prepareTopUp returns [approve, addFunds] unsigned txs', async () => {",
+      "line": 2846,
+      "end_line": 2861,
+      "sha256": "d2b2ce541f2658b691a70c9e7e0c92d3fefa76cfaee7cf6b85beab24679e0c4a"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('a live buyer intent does NOT block partial withdrawal of unlocked funds', async () => {",
+      "line": 2878,
+      "end_line": 2899,
+      "sha256": "192d7f426ac5599b97ed4304fd59bf8c30d07fee7121843b5a1533b5ffe37d80"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('rejects amounts above the unlocked balance', async () => {",
+      "line": 2901,
+      "end_line": 2909,
+      "sha256": "02d8bf66a7bafbe4d54719b586f28d0059483c6d575184f86e5f858ef2a3df9e"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('classifies a nested wallet cancellation as retryable', async () => {",
+      "line": 2977,
+      "end_line": 2990,
+      "sha256": "3e31220dfca7e3c485c6c0d8170c9b7911badd45cb3032fa4eac97881f6a8355"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does not invite a duplicate submission when receipt status is unknown', async () => {",
+      "line": 2992,
+      "end_line": 3009,
+      "sha256": "3634454829ee23f6b8a7648b78023edd5be3d9fb7a1bef98c1433c0a68e11bff"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('throws TRANSACTION_FAILED when the full withdraw reverts (never false success)', async () => {",
+      "line": 3011,
+      "end_line": 3019,
+      "sha256": "31e4f1f2b26bda62ea41f017de41de74f8814e96e22032f22200f992a57dd976"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('throws TRANSACTION_FAILED when a partial withdraw reverts', async () => {",
+      "line": 3021,
+      "end_line": 3029,
+      "sha256": "b013b0981001dc72dc211ac46eae47b95434a4e31d2359036aeee1fb7509c7c6"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('maps a raw \"paused\" revert on withdrawDeposit to ESCROW_PAUSED', async () => {",
+      "line": 3031,
+      "end_line": 3040,
+      "sha256": "b15ad5104260c4e02eccd16d56d49b5ceb91f965d73ff5f45b43625114422711"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('treats an ambiguous mutation submission as indeterminate (no blind retry)', async () => {",
+      "line": 3042,
+      "end_line": 3055,
+      "sha256": "32ec7799875ccc4d01fd385ab954b00abad3b655c57dfb74b5a63ee443dd7cc2"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does not misclassify an insufficient token balance as stale allowance', async () => {",
+      "line": 3059,
+      "end_line": 3073,
+      "sha256": "8f9cbbef2f36733247f4c7ee6341aef308c12996d878eb6ea1ca1122d429815d"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('throws retryable ALLOWANCE_NOT_VISIBLE when the approve never surfaces', async () => {",
+      "line": 3075,
+      "end_line": 3101,
+      "sha256": "543ed1898bc84d0179c438bb41e841469f04ddf9402013444b15229c89615ed3"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('wraps allowance-read RPC failures after a mined approval', async () => {",
+      "line": 3103,
+      "end_line": 3128,
+      "sha256": "4ace9a01d58a22c9f2ac896958c155e9d7f32bba01d92adfada80d6c49c28f6f"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('does NOT offer withdraw on a matched row (outstanding lock, no fill detail)', async () => {",
+      "line": 3132,
+      "end_line": 3144,
+      "sha256": "21daff2ed629f16f01d14b5bf8b07c14c0e801c1fea8f037729c7cd6add9ee1d"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('reuses a pre-registered Wise payee without requiring a new attestation', async () => {",
+      "line": 3148,
+      "end_line": 3164,
+      "sha256": "249e60669c4f9455d0ac01d4d9eb1add91a8f1e74883bc2f25c019d4c7d06a91"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('maps a missing Wise identity attestation reported by the curator', async () => {",
+      "line": 3166,
+      "end_line": 3182,
+      "sha256": "b344fa5563059c182ad72308cfe72de6cc0f6f65b14318a9d0f895f832827834"
+    },
+    {
+      "path": "test/client.test.ts",
+      "anchor": "it('allows wise when an identity attestation is supplied', async () => {",
+      "line": 3184,
+      "end_line": 3202,
+      "sha256": "4f1598896ac3e6e56951611e7b947f6394ec3f4750d9a7bc8b7c00f9153cf78e"
+    },
+    {
+      "path": "test/codecs.test.ts",
+      "anchor": "it('round-trips a Base submission whose transaction hash was never returned', () => {",
+      "line": 785,
+      "end_line": 798,
+      "sha256": "54fa2e84f25b4ab99e1d00d1eb86b8c6f15192692eeaad094fd10dcecf4282e1"
+    },
+    {
+      "path": "test/codecs.test.ts",
+      "anchor": "it('round-trips an indeterminate Base operation without making it retryable', () => {",
+      "line": 800,
+      "end_line": 816,
+      "sha256": "30cbd845237e0542ecfe8a69949c5c2ed6808549754e91825af4bfc665f0a7e7"
+    },
+    {
+      "path": "test/marketRate.test.ts",
+      "anchor": "it('collapses to min == max for sub-floor deposits', () => {",
+      "line": 38,
+      "end_line": 40,
+      "sha256": "c7690023ac79f01fc5b7daaaae68dde7638b1d4ffc3111dad8e253145f5b8ca1"
+    },
+    {
+      "path": "test/marketRate.test.ts",
+      "anchor": "it('rejects when payee registration returns a mismatched hash count', async () => {",
+      "line": 281,
+      "end_line": 293,
+      "sha256": "1b9b1cc12d467487441ee0656ac19de4399db266e7c63a4025ca0e8a7aa3ed96"
+    },
+    {
+      "path": "test/nearIntents.test.ts",
+      "anchor": "it('quotes exact Base USDC output and rejects a provider response that changes the request', async () => {",
+      "line": 127,
+      "end_line": 168,
+      "sha256": "c9b522c4fd8a652cd93869875134687616de3750870ce33f5249303039687b34"
+    },
+    {
+      "path": "test/nearIntents.test.ts",
+      "anchor": "it('submits the known origin transaction once and returns chain-aware status evidence', async () => {",
+      "line": 170,
+      "end_line": 193,
+      "sha256": "a46dad404a93b96b5cd67295f2921655032761582a7f25ac6cfb67af2340a714"
+    },
+    {
+      "path": "test/nearIntents.test.ts",
+      "anchor": "it('rejects status whose stable route identity differs from the persisted signed quote', async () => {",
+      "line": 195,
+      "end_line": 230,
+      "sha256": "e5a7275df4db17e8e1417517cb2ab4b4422b02e1432e8ad4f2bb0f2c0091c3ac"
+    },
+    {
+      "path": "test/nearIntents.test.ts",
+      "anchor": "it('rejects a status route that does not settle to canonical Base USDC', async () => {",
+      "line": 232,
+      "end_line": 252,
+      "sha256": "2df5437478196b2c0b5b2c14c1453d32fe20046056aa18b1cb6526682146a030"
+    },
+    {
+      "path": "test/nearIntents.test.ts",
+      "anchor": "it('never reflects an untrusted error body and makes deposit registration retry the notification only', async () => {",
+      "line": 316,
+      "end_line": 334,
+      "sha256": "0caa07685712bd97e50b05884433ef79fe445454e07ec0926aaf8630c2e7974f"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('matched with EXPIRED intent: withdraw becomes available (prune-then-withdraw)', () => {",
+      "line": 60,
+      "end_line": 73,
+      "sha256": "4773689d3e952d25e4e02eab7af6980733bd57c874f8b711d3e95e84cf3fdbd2"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('delivering: taken > 0 with remaining funds but no outstanding intent', () => {",
+      "line": 97,
+      "end_line": 106,
+      "sha256": "369029d44d575cf21507739ed4e5c9ef4746b2c58240609f122fb86103bcdb31"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('returned: pruned intent then withdrawn (non-delivery unwind)', () => {",
+      "line": 139,
+      "end_line": 153,
+      "sha256": "a0f1f20f08ef6f7439a58cb8f9fe0fc8730eab935abbb447f3945f3f8a2a161f"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('partial-fill terminal: delivered part + withdrawn remainder reads as returned with filledAmount kept', () => {",
+      "line": 155,
+      "end_line": 172,
+      "sha256": "19bccd778081012d44672e4bde5ba217a235ce82186d5df6ed006a0d7203b470"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('does not mark a still-live partial withdrawal as terminally withdrawn', () => {",
+      "line": 174,
+      "end_line": 185,
+      "sha256": "60541b7593e1487127b790a04d952b37ece9ba22f3ddb8eda8579714a3e8d7f9"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('does not invent a withdrawal for an empty returned row', () => {",
+      "line": 187,
+      "end_line": 197,
+      "sha256": "238e112af766ff04614f48dbeffe70717955100ae7504d41d285afe05c4af4f8"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('MANUALLY_RELEASED counts as fulfilled', () => {",
+      "line": 199,
+      "end_line": 207,
+      "sha256": "6f31d97e629c16f5a274d6755e52a2b3750a0fa15ed56b182a30bf9e264e58d6"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('treats the minimum valid cash-out as live, not dust', () => {",
+      "line": 211,
+      "end_line": 220,
+      "sha256": "227cd2290c086658c06ae8599a1cb6094129d0822163873a0e72db2630caafc5"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('dust remainder is not treated as live funds', () => {",
+      "line": 222,
+      "end_line": 230,
+      "sha256": "d4f3c01fe878d80bbc9da840e121d86b1bb6b8033f4b182eb9aa0ad3350026f4"
+    },
+    {
+      "path": "test/orderState.test.ts",
+      "anchor": "it('empty everything derives a terminal returned order', () => {",
+      "line": 264,
+      "end_line": 269,
+      "sha256": "e2f0a9a1606ced8e0bab350844249c7280886fa9d3489d86f2e5964f4beaf228"
+    },
+    {
+      "path": "test/react.test.ts",
+      "anchor": "it('useCashout preserves a successful result when an observer callback throws', async () => {",
+      "line": 185,
+      "end_line": 217,
+      "sha256": "8d1b48a56174705c72b0c599244f28d7faf1fd77753cb6d84c0a1b18ed912274"
+    },
+    {
+      "path": "test/react.test.ts",
+      "anchor": "it('useCashout prevents a second submission before React can render pending state', async () => {",
+      "line": 219,
+      "end_line": 253,
+      "sha256": "e1e972fb2cbb21b0fcc85e047f810eb012d44133ba9f619bcb1097cc9ea474a2"
+    },
+    {
+      "path": "test/react.test.ts",
+      "anchor": "it('useCashout keeps mutation state scoped to the current client and signer', async () => {",
+      "line": 255,
+      "end_line": 314,
+      "sha256": "c82a12555b1cb5d7dc63e78644df0051a660289c7d70310076881b8cfbf207fb"
+    },
+    {
+      "path": "test/react.test.ts",
+      "anchor": "it('useOrder never exposes a response from a previous deposit identity', async () => {",
+      "line": 316,
+      "end_line": 379,
+      "sha256": "fedd303f5b4218da54137aee3637640e38e142b63d7d0178bd40d4c0cb3c4791"
+    },
+    {
+      "path": "test/react.test.ts",
+      "anchor": "it('useOrders never exposes a response from a previous owner identity', async () => {",
+      "line": 381,
+      "end_line": 448,
+      "sha256": "fd9d738dad0d3e5588032bd5b33a99d665a39cce16a63f4da14de81dfb56c3ba"
+    },
+    {
+      "path": "test/react.test.ts",
+      "anchor": "it('useOrders keeps polling after an empty result and discovers a new order', async () => {",
+      "line": 450,
+      "end_line": 483,
+      "sha256": "b763972f6f1a9f7c38bf39141643034c885faba74e887e4f6518ef4de5cb5a1e"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('uses Relay minimum output as the deposit amount when slippage can apply', async () => {",
+      "line": 222,
+      "end_line": 258,
+      "sha256": "79eb6f43ea3d2a88ee6a172a398dac7d8614ce2f4b234994d024e73aa838702e"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('rejects a quote that does not return canonical Base USDC', async () => {",
+      "line": 260,
+      "end_line": 299,
+      "sha256": "b7fe57259976b0692add1184655b2f0153845a46036ae71295c855ac7ca642a4"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('rejects a quote whose source metadata does not match the requested asset', async () => {",
+      "line": 301,
+      "end_line": 340,
+      "sha256": "793ff921eeb3b00679231dcb4776b9ea9b5535fa6bcaae5030d22668c60fe0d7"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('rejects a canonical Base-USDC quote that routes to another recipient', async () => {",
+      "line": 342,
+      "end_line": 382,
+      "sha256": "0e5bb75633e3b55414d83f8c84694ff3a2105dbca26ae7afb6522f0bca7793e6"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('does not let a progress observer interrupt Relay execution', async () => {",
+      "line": 459,
+      "end_line": 491,
+      "sha256": "82bbec21734539b86ba1e92667c5ece89b655195812973ad7ea5726f03833a71"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('preserves request and transaction evidence when Relay fails after broadcast', async () => {",
+      "line": 493,
+      "end_line": 556,
+      "sha256": "13b4005f4fb986b83c719bd17f4d9c115d73b519ac5a2e034f17bcde5700d5cb"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('will not execute a raw quote that routes somewhere other than Base USDC', async () => {",
+      "line": 585,
+      "end_line": 603,
+      "sha256": "48e3cfe6d1c93cbcecc4df4146fbc8d7349a92e7ddc2b4d67fb3c2709e89c685"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it.each(['raw Execute', 'tampered RelayQuote'] as const)(",
+      "line": 605,
+      "end_line": 634,
+      "sha256": "495f2b1f5f36a85811f4572fb292d7617bdfe7e6a9897fbd7e55035767478f5d"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('will not execute a quote with a wallet pinned to the wrong source chain', async () => {",
+      "line": 636,
+      "end_line": 666,
+      "sha256": "a07d4c38e3aba6aeedec71208108c1e4e01e6dd6c4f3354a1404d232a4c4886b"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('checks the live chain id for a chainless Relay wallet before execution', async () => {",
+      "line": 668,
+      "end_line": 699,
+      "sha256": "32a2240c4aa72390d17fc5f5e01342f3051b441cb764a621a467a6ec73ea3e52"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('refuses a multi-transaction route for a local account without a nonce manager', async () => {",
+      "line": 753,
+      "end_line": 766,
+      "sha256": "a62f9aad0d301101e107676f58b57b8df6facb7e843cca787cd54e644d9fac8b"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('executes a multi-transaction route for a nonce-managed local account', async () => {",
+      "line": 768,
+      "end_line": 779,
+      "sha256": "d819608db9856f46f908fb7500c5d6a8614d8e3dcd48b5b20bbb7faf1cf03944"
+    },
+    {
+      "path": "test/relay.test.ts",
+      "anchor": "it('executes a single-transaction route without requiring a nonce manager', async () => {",
+      "line": 781,
+      "end_line": 790,
+      "sha256": "bae86913af6fd22d1afbd8af18d52ed28d9109d43d760171206dbb320d976bc6"
+    },
+    {
+      "path": "test/resolveDeposit.test.ts",
+      "anchor": "it('returns null when no DepositReceived event is present', () => {",
+      "line": 56,
+      "end_line": 59,
+      "sha256": "ade93222a38974e9b9635c406f790f9735df6a31888fc3080c584229f1477365"
+    },
+    {
+      "path": "test/resolveDeposit.test.ts",
+      "anchor": "it('returns null when multiple DepositReceived events make the receipt ambiguous', () => {",
+      "line": 61,
+      "end_line": 67,
+      "sha256": "a0fa8a1000c05c1236c9c5214aaf532a49b54160c80baa411b67871e2780a319"
+    },
+    {
+      "path": "test/resolveDeposit.test.ts",
+      "anchor": "it('rejects a DepositReceived event for an unexpected token', () => {",
+      "line": 79,
+      "end_line": 87,
+      "sha256": "a23661e8364c39421d4fb419e4c63061286ae4985bb47f4976df70705027dd8a"
+    },
+    {
+      "path": "test/resolveDeposit.test.ts",
+      "anchor": "it('rejects malformed composite ids instead of coercing them to deposit zero', () => {",
+      "line": 111,
+      "end_line": 113,
+      "sha256": "bea7d6f98e1d964ebce9b1356d9e0d6b1586639afd59355169212d9584209ae2"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('creates a wallet-free Cash App link with both mobile links', async () => {",
+      "line": 86,
+      "end_line": 110,
+      "sha256": "831b39a593fa2d049c69ef750432351fb55eb36ae8448df944d8cb15549c98dc"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('uses the Privy route with the caller wallet for wallet-owned links', async () => {",
+      "line": 150,
+      "end_line": 157,
+      "sha256": "25356e5f26959a34b7d47882abb14269e99e3876254ad333efee0c5d2b25871f"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('reports a rejected Privy token as unauthorized, not expired', async () => {",
+      "line": 159,
+      "end_line": 164,
+      "sha256": "4920337a122a5210102dd77d5228bfb19b9d4d6c83eb325eafcd5144745f1e24"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('names an unlinked wallet on the Privy route', async () => {",
+      "line": 230,
+      "end_line": 235,
+      "sha256": "9bbe464f9232ab0f7853a6446ea4e7024fce7967dad2d36ad2dad1f84d59d6df"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('names an unapproved return origin', async () => {",
+      "line": 237,
+      "end_line": 255,
+      "sha256": "dcc75046e4076c58a9b238d30d18eafc0bdc6e85d959d7f3e264be810da00f5a"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('rejects a production capability from preproduction Curator', async () => {",
+      "line": 257,
+      "end_line": 260,
+      "sha256": "3173c7130525c7a7d076f985a9665161b1d0c8e8131598915b8361e6eec23396"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('rejects an invocation URL for another request', async () => {",
+      "line": 262,
+      "end_line": 267,
+      "sha256": "074ec31934437b48685fc899c0d91744833efc17a40f26f7f6850a7945f558cc"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('reports a locally expired link without calling Curator', async () => {",
+      "line": 303,
+      "end_line": 308,
+      "sha256": "64f5cdb9b19ba8f515e272a2c370d9ae5c4df2ed0796d49eb3ad6b5620ed60e8"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('rejects a PayPal session bound to another email', async () => {",
+      "line": 321,
+      "end_line": 325,
+      "sha256": "c8f146fa26e54b66bd8b67924b7496c50f35447be5c0be7f9a82688d214031b3"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('rejects connected without a payee hash', async () => {",
+      "line": 327,
+      "end_line": 331,
+      "sha256": "9323c45a7a4f19d6f3e3ebd4e24404b744168134899a4f8c90f269914476f86a"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('does not report connected until Curator account status is active', async () => {",
+      "line": 350,
+      "end_line": 365,
+      "sha256": "8d324829c04c8e708a6762b7f6eba0218e970c586a96de238f408d02831cf024"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('keeps waiting through a 503, a rate limit and a network error', async () => {",
+      "line": 367,
+      "end_line": 384,
+      "sha256": "68d4e3375d00a03bb4f397148f6ba6cc865199aaa863260006dcd9504ec8e356"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('returns connecting, not connected, when timeoutMs ends before account status confirms', async () => {",
+      "line": 386,
+      "end_line": 395,
+      "sha256": "431e0bdf336963f52c54c2510da553373640f27bbc1d2f7b622208cca6e548fb"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('throws the last retryable error when timeoutMs ends a failing wait', async () => {",
+      "line": 397,
+      "end_line": 404,
+      "sha256": "e399122064df0183b41871521744117de714070f31e103dfd3640e3dd6cca997"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('rejects a mismatched session on the first poll', async () => {",
+      "line": 406,
+      "end_line": 413,
+      "sha256": "16510be1d2886fe04600d34889d8ab61080997e5a38685cddda3acf536717830"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('stops waiting when the link expires', async () => {",
+      "line": 415,
+      "end_line": 419,
+      "sha256": "e1256b6031ac4d0c55d3d9b1adf231259b3500150f8921630f67dbc8d79017c1"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('returns the latest status when timeoutMs ends the wait first', async () => {",
+      "line": 421,
+      "end_line": 427,
+      "sha256": "19d18629a7a630bdc011a26f12a48b78c828543b4685da6c1fd56cbf02a365be"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('stops waiting when Curator cancels the link', async () => {",
+      "line": 429,
+      "end_line": 438,
+      "sha256": "6ade887a593c3645bd660953453b559e4895047b93bd65e00119e69117cc71ec"
+    },
+    {
+      "path": "test/sarConnect.test.ts",
+      "anchor": "it('cancels a pending link', async () => {",
+      "line": 440,
+      "end_line": 446,
+      "sha256": "10926feec0643ade8ca73583f5bcafd9c29cfc84abd7dbbd73258b9533149952"
+    }
+  ]
+}
